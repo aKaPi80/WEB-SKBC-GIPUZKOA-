@@ -4146,3 +4146,24 @@ textarea { resize: vertical; }
 .merch-store-entry .merch-store-cta:hover { background: #861320; box-shadow: 0 10px 24px #92162455; }
 .merch-store-entry .merch-store-cta:focus-visible { outline: 3px solid #174d77; outline-offset: 4px; }
 .merch-store-arrow { display: grid; place-items: center; flex: 0 0 37px; width: 37px; height: 37px; border-radius: 50%; background: #ffffff24; font-size: 24px; }
+
+.social-platform-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.social-platform-card h3 { margin: 0; }
+
+.card .social-platform-card__action {
+  color: #fff;
+  font-size: .9rem;
+  text-transform: none;
+  margin-top: auto;
+}
+
+.card .social-platform-card__action span { color: inherit; font-size: inherit; }
+.social-platform-card:hover .social-platform-card__action,
+.social-platform-card:focus-visible .social-platform-card__action { background: var(--red-dark); }
+.social-platform-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }

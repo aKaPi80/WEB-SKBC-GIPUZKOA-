@@ -100,6 +100,14 @@ function socialEmbedCard(type, url) {
   </article>`;
 }
 
+function socialPlatformCard(url, platform, title) {
+  const labels = { es: "Abrir " + platform, eu: platform + " ireki", en: "Open " + platform };
+  return `<a class="card social-platform-card" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">
+    <h3>${escapeHtml(title)}</h3>
+    <span class="button social-platform-card__action">${labels[state.lang] || labels.es} <span aria-hidden="true">↗</span></span>
+  </a>`;
+}
+
 function autoFeed() {
   return window.SKBC_SOCIAL_FEED || { instagram: [], stories: [], youtube: [] };
 }
@@ -2149,10 +2157,10 @@ function render() {
         </div>
       ` : ""}
       <div class="${settings.spotify ? "grid-4" : "grid-3"}">
-        <a class="card" href="${settings.instagram}" target="_blank" rel="noreferrer"><span>Instagram</span><h3>${copy.social.instagram}</h3></a>
-        <a class="card" href="${settings.facebook}" target="_blank" rel="noreferrer"><span>Facebook</span><h3>${copy.social.facebook}</h3></a>
-        <a class="card" href="${settings.youtube}" target="_blank" rel="noreferrer"><span>YouTube</span><h3>${copy.social.youtube}</h3></a>
-        ${settings.spotify ? `<a class="card" href="${settings.spotify}" target="_blank" rel="noreferrer"><span>Spotify</span><h3>${copy.social.spotify}</h3></a>` : ""}
+        ${socialPlatformCard(settings.instagram, "Instagram", copy.social.instagram)}
+        ${socialPlatformCard(settings.facebook, "Facebook", copy.social.facebook)}
+        ${socialPlatformCard(settings.youtube, "YouTube", copy.social.youtube)}
+        ${settings.spotify ? socialPlatformCard(settings.spotify, "Spotify", copy.social.spotify) : ""}
       </div>
     </section>
 
