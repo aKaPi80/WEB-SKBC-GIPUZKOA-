@@ -1935,7 +1935,57 @@ function alertBannerLayer(settings) {
   `;
 }
 
+const dojoClassSchedules = {
+  gainberri: { weekdays: [2, 4], lastStart: "18:30" },
+  seishin: { weekdays: [1, 3], lastStart: "11:00", opens: "2026-11-30" }
+};
+
+const madridClassClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+
+function nextDojoClass(events, dojo, now) {
+  const calendar = window.SKBC_PUBLIC_CALENDAR;
+  if (!calendar) return "";
+  const schedule = dojoClassSchedules[dojo];
+  const clock = Object.fromEntries(madridClassClock.formatToParts(now).map(({ type, value }) => [type, value]));
+  const today = clock.year + "-" + clock.month + "-" + clock.day;
+  const closures = events.filter(event => {
+    const scope = String(event.appliesTo || "all").toLowerCase().trim();
+    if (scope !== "all" && scope !== dojo && scope !== dojo + " dojo") return false;
+    return event.sourceTable === "skbc_calendar_closures"
+      || [event.type, event.kind].some(kind => ["closure", "holiday", "vacation"].includes(kind))
+      || /^(vacaciones|puente|festivo|cierre)\b/i.test(event.languages?.es?.title?.trim() || "");
+  });
+  const blocked = new Set([Number(clock.year), Number(clock.year) + 1].flatMap(year =>
+    calendar.eventsForYear(closures, year).flatMap(event => calendar.dates(event, year))
+  ));
+  const candidate = new Date(today + "T12:00:00Z");
+  if (clock.hour + ":" + clock.minute >= schedule.lastStart) candidate.setUTCDate(candidate.getUTCDate() + 1);
+  for (let offset = 0; offset < 366; offset++, candidate.setUTCDate(candidate.getUTCDate() + 1)) {
+    const day = candidate.toISOString().slice(0, 10);
+    if (schedule.weekdays.includes(candidate.getUTCDay()) && (!schedule.opens || day >= schedule.opens) && !blocked.has(day)) return day;
+  }
+  return "";
+}
+
+function updateNextDojoClasses(now) {
+  const labels = { es: "Próxima clase", eu: "Hurrengo entrenamendua", en: "Next class" };
+  const formatter = new Intl.DateTimeFormat(state.lang, {
+    weekday: "long", day: "numeric", month: "long", timeZone: "UTC"
+  });
+  for (const element of document.querySelectorAll("[data-next-dojo-class]")) {
+    const next = nextDojoClass(state.content.settings.events || [], element.dataset.nextDojoClass, now);
+    element.hidden = !next;
+    if (!next || element.querySelector("time")?.dateTime === next) continue;
+    const date = formatter.format(new Date(next + "T12:00:00Z"));
+    element.innerHTML = `<strong>${labels[state.lang] || labels.es}</strong> · <time datetime="${next}">${escapeHtml(date)}</time>`;
+  }
+}
+
 function updateDojoStatuses(now = new Date()) {
+  updateNextDojoClasses(now);
   const status = document.querySelector("[data-seishin-status]");
   if (!status) return;
   const schedule = t().schedule;
@@ -2113,6 +2163,7 @@ function render() {
           <h3>Gainberri Dojo</h3>
           <p>${escapeHtml(copy.schedule.place)}</p>
           <p class="dojo-opening dojo-status--active">${escapeHtml(copy.schedule.active)}</p>
+          <p class="dojo-offer" data-next-dojo-class="gainberri" hidden></p>
           <ul>
             <li>${escapeHtml(copy.schedule.kids)}</li>
             <li>${escapeHtml(copy.schedule.adults)}</li>
@@ -2127,6 +2178,7 @@ function render() {
           <h3>Seishin Dojo</h3>
           <p>Plaza Lizardi, 2 · Tolosa</p>
           <p class="dojo-opening" data-seishin-status></p>
+          <p class="dojo-offer" data-next-dojo-class="seishin" hidden></p>
           <ul>
             <li>${escapeHtml(copy.schedule.seishin.audience)}</li>
             <li>${escapeHtml(copy.schedule.seishin.schedule)}</li>
