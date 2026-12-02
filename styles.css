@@ -3257,7 +3257,7 @@ textarea { resize: vertical; }
 @media (max-width: 1100px) {
   .topbar { grid-template-columns: 1fr auto auto auto; }
   .nav-cta { display: none; }
-  .hero-proof, .grid-2, .grid-3, .grid-4, .split, .contact-layout, .profile-list, .ika-layout, .instructor-layout, .team-feature, .club-intro, .embed-layout, .calendar-grid--year, .calendar-grid--quarter, .calendar-list, .news-grid, .testimonial-grid, .merch-hero, .merch-layout, .merch-product, .learn-layout, .learn-cards, .trial-layout, .kenshi-layout, .kenshi-perks { grid-template-columns: 1fr; }
+  .hero-proof, .grid-2, .grid-3, .grid-4, .split, .contact-layout, .profile-list, .ika-layout, .instructor-layout, .team-feature, .club-intro, .calendar-grid--year, .calendar-grid--quarter, .calendar-list, .news-grid, .testimonial-grid, .merch-hero, .merch-layout, .merch-product, .learn-layout, .learn-cards, .trial-layout, .kenshi-layout, .kenshi-perks { grid-template-columns: 1fr; }
   .kenshi-dashboard__identity,
   .kenshi-simple__profile,
   .kenshi-simple__summary,
@@ -4167,3 +4167,24 @@ textarea { resize: vertical; }
 .social-platform-card:hover .social-platform-card__action,
 .social-platform-card:focus-visible .social-platform-card__action { background: var(--red-dark); }
 .social-platform-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .embed-layout {
+    gap: 8px;
+  }
+
+  .embed-card,
+  .embed-card--instagram,
+  .embed-card--instagram iframe {
+    min-height: 0;
+  }
+
+  .embed-card iframe {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .embed-card--instagram iframe {
+    aspect-ratio: 9 / 16;
+  }
+}

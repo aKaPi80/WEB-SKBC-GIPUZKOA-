@@ -1216,7 +1216,7 @@ window.SKBC_CONTENT = {
     },
     "socialFeeds": {
       "instagramUrls": "https://www.instagram.com/p/DYxwkFHDNer/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==\nhttps://www.instagram.com/reel/DZTJzzoPn76/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==\n",
-      "youtubeUrls": "https://youtu.be/gcqSNxgEf74?si=nOr2_fWOr3nOIakt"
+      "youtubeUrls": "https://youtu.be/gcqSNxgEf74?si=nOr2_fWOr3nOIakt\nhttps://youtu.be/1a4mhV8sqHI"
     },
     "merch": {
       "enabled": true,
