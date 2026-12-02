@@ -395,22 +395,16 @@ function calendarMonths() {
   return [base];
 }
 
-function nextThreeMonths() {
-  const now = new Date();
-  const year = now.getFullYear();
-  return Array.from({ length: 3 }, (_, index) => new Date(year, now.getMonth() + index, 1))
-    .filter((month) => month.getFullYear() === year);
+function nextThreeMonths(now) {
+  return Array.from({ length: 3 }, (_, index) => new Date(now.getFullYear(), now.getMonth() + index, 1));
 }
 
-function upcomingEvents(events) {
-  const today = new Date();
-  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-  const threeMonthLimit = new Date(today.getFullYear(), today.getMonth() + 3, 0).getTime();
-  const yearLimit = new Date(today.getFullYear(), 11, 31).getTime();
-  const until = Math.min(threeMonthLimit, yearLimit);
+function upcomingEvents(events, today = new Date(), throughMonth = new Date(today.getFullYear(), Math.min(today.getMonth() + 2, 11), 1)) {
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const until = new Date(throughMonth.getFullYear(), throughMonth.getMonth() + 1, 0);
   return events.filter((event) => {
-    for (let time = start; time <= until; time += 24 * 60 * 60 * 1000) {
-      if (eventTouchesDate(event, new Date(time))) return true;
+    for (const date = new Date(start); date <= until; date.setDate(date.getDate() + 1)) {
+      if (eventTouchesDate(event, date)) return true;
     }
     return false;
   }).slice(0, 8);
@@ -432,9 +426,14 @@ function publicCalendarEvents(events) {
 
 function calendarSection(settings, copy) {
   const publicCalendar = window.SKBC_PUBLIC_CALENDAR;
-  const year = new Date().getFullYear();
-  const events = publicCalendar.eventsForYear(settings.events || [], year);
-  const upcoming = upcomingEvents(events);
+  const now = new Date();
+  const year = now.getFullYear();
+  const months = nextThreeMonths(now);
+  const years = new Set(months.map(month => month.getFullYear()));
+  const events = [...new Set([...years].flatMap(value =>
+    publicCalendar.eventsForYear(settings.events || [], value)
+  ))];
+  const upcoming = upcomingEvents(events, now, months.at(-1));
   return `<section class="section calendar-section" id="calendario">
     <div class="section-heading">
       <p class="eyebrow">${copy.calendar.eyebrow}</p>
@@ -446,7 +445,7 @@ function calendarSection(settings, copy) {
       <a class="button secondary" href="${publicCalendar.link(year+1,state.lang)}" target="_blank" rel="noopener noreferrer">${publicCalendar.buttonLabel(settings,year+1,state.lang)}</a>
     </div>
     <div class="calendar-grid calendar-grid--quarter calendar-preview">
-      ${nextThreeMonths().map((month) => monthGrid(month, events, copy.calendar)).join("")}
+      ${months.map((month) => monthGrid(month, events, copy.calendar)).join("")}
     </div>
     <div class="calendar-list">
       ${upcoming.length ? upcoming.map((event) => {
