@@ -1521,6 +1521,7 @@ function renderEvents() {
   window.SKBC_ADMIN_CALENDAR.render(document.querySelector("#editor"), {
     events: data.settings.events || [], selected: currentEventIndex,
     settings: data.settings,
+    upload: uploadImageFile,
     publication: (year, status) => {
       data.settings.calendarPublication ||= { years: {} };
       data.settings.calendarPublication.years ||= {};

@@ -15,13 +15,19 @@ function isExpired(item) {
     && Date.parse(expiry) <= now;
 }
 
-for (const item of content.settings?.news || []) {
-  if (!isExpired(item)) continue;
-  const path = item.image;
-  if (!/^assets\/uploads\/\d+-[a-z0-9-]+\.(?:png|jpe?g|webp|gif)$/i.test(path || '')) continue;
-  candidates.add(path);
-  // Only ignore the image field of expired news. All other references protect the file.
-  delete item.image;
+const sources = [
+  { items: content.settings?.news || [], image: 'image', expiry: 'expiresAt' },
+  { items: content.settings?.events || [], image: 'newsImage', expiry: 'newsExpiresAt' }
+];
+for (const { items, image, expiry } of sources) {
+  for (const item of items) {
+    if (!isExpired({ expiresAt: item?.[expiry] })) continue;
+    const path = item[image];
+    if (!/^assets\/uploads\/\d+-[a-z0-9-]+\.(?:png|jpe?g|webp|gif)$/i.test(path || '')) continue;
+    candidates.add(path);
+    // Only ignore the image field of expired news. All other references protect the file.
+    delete item[image];
+  }
 }
 
 const references = JSON.stringify(content).toLowerCase();

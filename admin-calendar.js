@@ -58,6 +58,12 @@
   }
   let month=new Date(new Date().getFullYear(),new Date().getMonth(),1),view='month',activeDialog,unsaved=false,lastMove=null,moveMessage='';
   const kinds={holiday:['Festivo','#b83232'],course:['Curso','#216aa5'],vacation:['Vacaciones / cierre','#996019'],event:['Otro evento','#6951a5']};
+  function newsExpiryInput(value){
+    const date=new Date(value||'');
+    if(!Number.isFinite(date.getTime()))return '';
+    date.setMinutes(date.getMinutes()-date.getTimezoneOffset());
+    return date.toISOString().slice(0,16);
+  }
   function closeDialog(){activeDialog?.close();activeDialog?.remove();activeDialog=null;unsaved=false;}
   function render(root,api){
     closeDialog();
@@ -135,7 +141,7 @@
       const event=clone(existing||template||{start:date,end:date,enabled:true,color:kinds.event[1],kind:'event',languages:{es:{title:'',description:''}}});
       const dialog=document.createElement('dialog');activeDialog=dialog;dialog.className='cal-dialog';dialog.setAttribute('aria-labelledby','cal-dialog-title');
       function input(label,name,value,type='text'){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${['title','start','end'].includes(name)?'required':''}></label>`;}
-      dialog.innerHTML=`<form><header><h2 id="cal-dialog-title">${existing?'Editar evento':'Añadir evento'}</h2><button type="button" data-cal-close aria-label="Cerrar ficha">×</button></header>${event.source==='management'?'<p class="cal-warning">Importado de gestión. Estos ajustes solo afectan a la web; los cambios de fechas se conservan al volver a importar.</p>':''}${input('Nombre','title',event.languages?.es?.title||'')}<div class="cal-form-grid"><label>Tipo<select name="kind">${Object.entries(kinds).map(([value,[label]])=>`<option value="${value}" ${(event.kind||'event')===value?'selected':''}>${label}</option>`).join('')}</select></label><label>Mostrar en la web<select name="enabled"><option value="true" ${event.enabled!==false?'selected':''}>Sí</option><option value="false" ${event.enabled===false?'selected':''}>No</option></select></label>${input('Fecha de inicio','start',event.start,'date')}${input('Fecha de fin (incluida)','end',event.end||event.start,'date')}${input('Lugar','location',event.location||'')}${input('Color','color',event.color||kinds.event[1],'color')}</div><label class="cal-news-option"><input type="checkbox" name="featuredNews" ${event.featuredNews===true?'checked':''}> Destacar en Próximas noticias (14 días antes)</label><label>Descripción<textarea name="description">${esc(event.languages?.es?.description||'')}</textarea></label><details><summary>Idiomas y fechas avanzadas</summary><div class="cal-form-grid">${['eu','en'].map(lang=>input(`Título ${lang==='eu'?'en euskera':'en inglés'}`,`title_${lang}`,event.languages?.[lang]?.title||'')+`<label>Descripción ${lang.toUpperCase()}<textarea name="description_${lang}">${esc(event.languages?.[lang]?.description||'')}</textarea></label>`).join('')}<label>Repetición<select name="repeating"><option value="false" ${!event.repeat?.enabled?'selected':''}>Sin repetición</option><option value="true" ${event.repeat?.enabled?'selected':''}>Repetir</option></select></label>${input('Cada cuántos días','interval',event.repeat?.everyDays||15,'number')}${input('Repetir desde','repeatStart',event.repeat?.start||event.start,'date')}${input('Repetir hasta','repeatUntil',event.repeat?.until||event.end||event.start,'date')}</div><label>Días adicionales (AAAA-MM-DD separados por comas)<textarea name="dates">${esc((event.dates||[]).join(', '))}</textarea></label><label>Días excluidos (AAAA-MM-DD separados por comas)<textarea name="excludedDates">${esc((event.excludedDates||[]).join(', '))}</textarea></label></details><p class="cal-error" role="alert"></p><footer>${existing?'<button type="button" class="danger" data-cal-delete>Eliminar evento</button><button type="button" data-cal-move>Mover</button>':''}<button type="button" data-cal-close>Cancelar</button><button type="submit" class="primary">Guardar evento</button></footer></form>`;
+      dialog.innerHTML=`<form><header><h2 id="cal-dialog-title">${existing?'Editar evento':'Añadir evento'}</h2><button type="button" data-cal-close aria-label="Cerrar ficha">×</button></header>${event.source==='management'?'<p class="cal-warning">Importado de gestión. Estos ajustes solo afectan a la web; los cambios de fechas se conservan al volver a importar.</p>':''}${input('Nombre','title',event.languages?.es?.title||'')}<div class="cal-form-grid"><label>Tipo<select name="kind">${Object.entries(kinds).map(([value,[label]])=>`<option value="${value}" ${(event.kind||'event')===value?'selected':''}>${label}</option>`).join('')}</select></label><label>Mostrar en la web<select name="enabled"><option value="true" ${event.enabled!==false?'selected':''}>Sí</option><option value="false" ${event.enabled===false?'selected':''}>No</option></select></label>${input('Fecha de inicio','start',event.start,'date')}${input('Fecha de fin (incluida)','end',event.end||event.start,'date')}${input('Lugar','location',event.location||'')}${input('Color','color',event.color||kinds.event[1],'color')}</div><label class="cal-news-option"><input type="checkbox" name="featuredNews" ${event.featuredNews===true?'checked':''}> Destacar en Próximas noticias (14 días antes)</label><fieldset data-cal-news-media><label>Foto de la noticia<input type="file" name="newsPhoto" accept="image/jpeg,image/png,image/webp,image/gif"></label>${event.newsImage?`<label><input type="checkbox" name="removeNewsPhoto"> Quitar la foto actual</label>`:""}${input("Caducidad de la noticia","newsExpiresAt",newsExpiryInput(event.newsExpiresAt),"datetime-local")}</fieldset><label>Descripción<textarea name="description">${esc(event.languages?.es?.description||'')}</textarea></label><details><summary>Idiomas y fechas avanzadas</summary><div class="cal-form-grid">${['eu','en'].map(lang=>input(`Título ${lang==='eu'?'en euskera':'en inglés'}`,`title_${lang}`,event.languages?.[lang]?.title||'')+`<label>Descripción ${lang.toUpperCase()}<textarea name="description_${lang}">${esc(event.languages?.[lang]?.description||'')}</textarea></label>`).join('')}<label>Repetición<select name="repeating"><option value="false" ${!event.repeat?.enabled?'selected':''}>Sin repetición</option><option value="true" ${event.repeat?.enabled?'selected':''}>Repetir</option></select></label>${input('Cada cuántos días','interval',event.repeat?.everyDays||15,'number')}${input('Repetir desde','repeatStart',event.repeat?.start||event.start,'date')}${input('Repetir hasta','repeatUntil',event.repeat?.until||event.end||event.start,'date')}</div><label>Días adicionales (AAAA-MM-DD separados por comas)<textarea name="dates">${esc((event.dates||[]).join(', '))}</textarea></label><label>Días excluidos (AAAA-MM-DD separados por comas)<textarea name="excludedDates">${esc((event.excludedDates||[]).join(', '))}</textarea></label></details><p class="cal-error" role="alert"></p><footer>${existing?'<button type="button" class="danger" data-cal-delete>Eliminar evento</button><button type="button" data-cal-move>Mover</button>':''}<button type="button" data-cal-close>Cancelar</button><button type="submit" class="primary">Guardar evento</button></footer></form>`;
       const editorForm=dialog.querySelector('form');
       if(!existing&&!template&&events.length){
         const chooser=document.createElement('section');
@@ -164,8 +170,11 @@
         };
       }
       document.body.append(dialog);dialog.showModal();
-      const form=dialog.querySelector('form');let changed=false;form.oninput=e=>{if(e.target.matches('[data-cal-destination], [data-cal-source]'))return;changed=true;unsaved=true;};
-      function requestClose(){if(!changed||confirm('¿Descartar los cambios de esta ficha?'))closeDialog();}
+      const form=dialog.querySelector('form');let changed=false,saving=false;form.oninput=e=>{if(e.target.matches('[data-cal-destination], [data-cal-source]'))return;changed=true;unsaved=true;};
+      const media=form.querySelector('[data-cal-news-media]');
+      const syncNewsMedia=()=>{media.hidden=media.disabled=!form.elements.featuredNews.checked;};
+      form.elements.featuredNews.onchange=syncNewsMedia;syncNewsMedia();
+      function requestClose(){if(saving)return;if(!changed||confirm('¿Descartar los cambios de esta ficha?'))closeDialog();}
       dialog.oncancel=e=>{e.preventDefault();requestClose();};
       dialog.querySelectorAll('[data-cal-close]').forEach(button=>button.onclick=requestClose);
       form.elements.kind.onchange=()=>{form.elements.color.value=kinds[form.elements.kind.value][1];changed=true;};
@@ -207,7 +216,7 @@
         controls.querySelector('input').focus();
         controls.querySelector('button').onclick=()=>{if(changed){dialog.querySelector('.cal-error').textContent='Guarda o cancela los cambios antes de mover el evento.';return;}const destination=controls.querySelector('input').value;if(!parse(destination)){dialog.querySelector('.cal-error').textContent='Indica una fecha válida.';return;}closeDialog();moveEvent(index,from,destination);};
       });
-      form.onsubmit=e=>{e.preventDefault();try{
+      form.onsubmit=async e=>{e.preventDefault();if(saving)return;try{
         const values=Object.fromEntries(new FormData(form));values.enabled=values.enabled==='true';
         const saved=prepare(event,values);
         saved.featuredNews=form.elements.featuredNews.checked;
@@ -217,8 +226,21 @@
         if(!wasRepeating&&!saved.repeat.enabled){saved.repeat.start=saved.start;saved.repeat.until=saved.end;}
         for(const name of ['dates','excludedDates']){saved[name]=values[name].split(/[\s,;]+/).filter(Boolean);if(saved[name].some(day=>!parse(day)))throw Error('Los días adicionales y excluidos deben usar AAAA-MM-DD.');}
         markDateOverride(event,saved);
+        if(saved.featuredNews){
+          const photo=form.elements.newsPhoto.files[0];
+          const expiry=new Date(values.newsExpiresAt||'');
+          if((photo||(!values.removeNewsPhoto&&saved.newsImage))&&!Number.isFinite(expiry.getTime()))throw Error('Indica cuándo caduca la noticia para guardar una foto.');
+          saved.newsExpiresAt=Number.isFinite(expiry.getTime())?expiry.toISOString():'';
+          if(values.removeNewsPhoto)delete saved.newsImage;
+          if(photo){
+            if(!/^image\/(jpeg|png|webp|gif)$/.test(photo.type))throw Error('Elige una imagen JPG, PNG, WebP o GIF.');
+            saving=true;unsaved=true;
+            form.querySelectorAll('button').forEach(button=>button.disabled=true);
+            saved.newsImage=await api.upload(photo);
+          }
+        }
         closeDialog();api.save(index,saved);month=new Date(parse(saved.start).getFullYear(),parse(saved.start).getMonth(),1);api.refresh();
-      }catch(error){dialog.querySelector('.cal-error').textContent=error.message;}};
+      }catch(error){dialog.querySelector('.cal-error').textContent=error.message;}finally{if(saving){saving=false;form.querySelectorAll('button').forEach(button=>button.disabled=false);}}};
       form.elements.title.focus();
     }
   }

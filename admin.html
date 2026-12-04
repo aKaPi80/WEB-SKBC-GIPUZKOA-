@@ -15,7 +15,7 @@
     <script src="admin-workspace.js?v=20261028"></script>
     <link rel="stylesheet" href="admin-calendar.css?v=20261106-public" />
     <script src="calendar-public.js?v=20261106"></script>
-    <script src="admin-calendar.js?v=20261111-featured-news"></script>
+    <script src="admin-calendar.js?v=20261204-noticia-evento"></script>
     <script src="admin-calendar-import.js?v=20261106-drag"></script>
     <style>
       .admin-login {
@@ -143,7 +143,7 @@
         document.body.classList.remove("admin-locked");
         if (!document.querySelector("script[data-admin-app]")) {
           const script = document.createElement("script");
-          script.src = "admin.js?v=20261125-violencia-genero";
+          script.src = "admin.js?v=20261204-noticia-evento";
           script.dataset.adminApp = "true";
           document.body.appendChild(script);
         }

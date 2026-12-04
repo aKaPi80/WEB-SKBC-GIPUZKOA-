@@ -510,6 +510,8 @@ function calendarNewsItems(settings, now = new Date()) {
   return (settings.events || []).flatMap(event => {
     if (event.featuredNews !== true || event.enabled === false || event.enabled === "false" ||
         (event.visibility && event.visibility !== "public")) return [];
+    const expiry = newsExpiryTime({ expiresAt: event.newsExpiresAt });
+    if (expiry !== null && expiry <= now.getTime()) return [];
     const date = years.flatMap(value => calendar.dates(event, value)).find(day => day >= today && day <= through);
     if (!date) return [];
     const inRange = !event.repeat?.enabled && date >= event.start && date <= (event.end || event.start);
@@ -517,6 +519,7 @@ function calendarNewsItems(settings, now = new Date()) {
     const end = inRange ? event.end || start : start;
     return [{
       date: start,
+      image: event.newsImage,
       dateLabel: end === start ? start : start + " – " + end,
       color: /^#[0-9a-f]{6}$/i.test(event.color || "") ? event.color : "#1f6fa9",
       url: "/" + calendar.link(Number(date.slice(0, 4)), state.lang),
