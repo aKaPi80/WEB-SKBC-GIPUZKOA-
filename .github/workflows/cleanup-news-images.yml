@@ -23,7 +23,7 @@ jobs:
         id: interval
         shell: bash
         run: |
-          days=$(( ($(date -u +%s) - $(date -u -d '2026-12-19' +%s)) / 86400 ))
+          days=$(( ($(date -u -d "$(date -u +%F)" +%s) - $(date -u -d '2026-12-19' +%s)) / 86400 ))
           if [[ "$GITHUB_EVENT_NAME" != schedule ]] || (( days >= 0 && days % 15 == 0 )); then
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
