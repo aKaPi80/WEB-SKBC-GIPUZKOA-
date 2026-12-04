@@ -64,7 +64,12 @@
     date.setMinutes(date.getMinutes()-date.getTimezoneOffset());
     return date.toISOString().slice(0,16);
   }
-  function closeDialog(){activeDialog?.close();activeDialog?.remove();activeDialog=null;unsaved=false;}
+  let newsPreviewUrl;
+  function clearNewsPreviewUrl(){
+    if(newsPreviewUrl)URL.revokeObjectURL(newsPreviewUrl);
+    newsPreviewUrl=undefined;
+  }
+  function closeDialog(){clearNewsPreviewUrl();activeDialog?.close();activeDialog?.remove();activeDialog=null;unsaved=false;}
   function render(root,api){
     closeDialog();
     const events=api.events;
@@ -141,7 +146,7 @@
       const event=clone(existing||template||{start:date,end:date,enabled:true,color:kinds.event[1],kind:'event',languages:{es:{title:'',description:''}}});
       const dialog=document.createElement('dialog');activeDialog=dialog;dialog.className='cal-dialog';dialog.setAttribute('aria-labelledby','cal-dialog-title');
       function input(label,name,value,type='text'){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${['title','start','end'].includes(name)?'required':''}></label>`;}
-      dialog.innerHTML=`<form><header><h2 id="cal-dialog-title">${existing?'Editar evento':'Añadir evento'}</h2><button type="button" data-cal-close aria-label="Cerrar ficha">×</button></header>${event.source==='management'?'<p class="cal-warning">Importado de gestión. Estos ajustes solo afectan a la web; los cambios de fechas se conservan al volver a importar.</p>':''}${input('Nombre','title',event.languages?.es?.title||'')}<div class="cal-form-grid"><label>Tipo<select name="kind">${Object.entries(kinds).map(([value,[label]])=>`<option value="${value}" ${(event.kind||'event')===value?'selected':''}>${label}</option>`).join('')}</select></label><label>Mostrar en la web<select name="enabled"><option value="true" ${event.enabled!==false?'selected':''}>Sí</option><option value="false" ${event.enabled===false?'selected':''}>No</option></select></label>${input('Fecha de inicio','start',event.start,'date')}${input('Fecha de fin (incluida)','end',event.end||event.start,'date')}${input('Lugar','location',event.location||'')}${input('Color','color',event.color||kinds.event[1],'color')}</div><label class="cal-news-option"><input type="checkbox" name="featuredNews" ${event.featuredNews===true?'checked':''}> Destacar en Próximas noticias (14 días antes)</label><fieldset data-cal-news-media><label>Foto de la noticia<input type="file" name="newsPhoto" accept="image/jpeg,image/png,image/webp,image/gif"></label>${event.newsImage?`<label><input type="checkbox" name="removeNewsPhoto"> Quitar la foto actual</label>`:""}${input("Caducidad de la noticia","newsExpiresAt",newsExpiryInput(event.newsExpiresAt),"datetime-local")}</fieldset><label>Descripción<textarea name="description">${esc(event.languages?.es?.description||'')}</textarea></label><details><summary>Idiomas y fechas avanzadas</summary><div class="cal-form-grid">${['eu','en'].map(lang=>input(`Título ${lang==='eu'?'en euskera':'en inglés'}`,`title_${lang}`,event.languages?.[lang]?.title||'')+`<label>Descripción ${lang.toUpperCase()}<textarea name="description_${lang}">${esc(event.languages?.[lang]?.description||'')}</textarea></label>`).join('')}<label>Repetición<select name="repeating"><option value="false" ${!event.repeat?.enabled?'selected':''}>Sin repetición</option><option value="true" ${event.repeat?.enabled?'selected':''}>Repetir</option></select></label>${input('Cada cuántos días','interval',event.repeat?.everyDays||15,'number')}${input('Repetir desde','repeatStart',event.repeat?.start||event.start,'date')}${input('Repetir hasta','repeatUntil',event.repeat?.until||event.end||event.start,'date')}</div><label>Días adicionales (AAAA-MM-DD separados por comas)<textarea name="dates">${esc((event.dates||[]).join(', '))}</textarea></label><label>Días excluidos (AAAA-MM-DD separados por comas)<textarea name="excludedDates">${esc((event.excludedDates||[]).join(', '))}</textarea></label></details><p class="cal-error" role="alert"></p><footer>${existing?'<button type="button" class="danger" data-cal-delete>Eliminar evento</button><button type="button" data-cal-move>Mover</button>':''}<button type="button" data-cal-close>Cancelar</button><button type="submit" class="primary">Guardar evento</button></footer></form>`;
+      dialog.innerHTML=`<form><header><h2 id="cal-dialog-title">${existing?'Editar evento':'Añadir evento'}</h2><button type="button" data-cal-close aria-label="Cerrar ficha">×</button></header>${event.source==='management'?'<p class="cal-warning">Importado de gestión. Estos ajustes solo afectan a la web; los cambios de fechas se conservan al volver a importar.</p>':''}${input('Nombre','title',event.languages?.es?.title||'')}<div class="cal-form-grid"><label>Tipo<select name="kind">${Object.entries(kinds).map(([value,[label]])=>`<option value="${value}" ${(event.kind||'event')===value?'selected':''}>${label}</option>`).join('')}</select></label><label>Mostrar en la web<select name="enabled"><option value="true" ${event.enabled!==false?'selected':''}>Sí</option><option value="false" ${event.enabled===false?'selected':''}>No</option></select></label>${input('Fecha de inicio','start',event.start,'date')}${input('Fecha de fin (incluida)','end',event.end||event.start,'date')}${input('Lugar','location',event.location||'')}${input('Color','color',event.color||kinds.event[1],'color')}</div><label class="cal-news-option"><input type="checkbox" name="featuredNews" ${event.featuredNews===true?'checked':''}> Destacar en Próximas noticias (14 días antes)</label><fieldset data-cal-news-media><label>Foto de la noticia<input type="file" name="newsPhoto" accept="image/jpeg,image/png,image/webp,image/gif"></label>${event.newsImage?`<label><input type="checkbox" name="removeNewsPhoto"> Quitar la foto actual</label>`:""}${input("Caducidad de la noticia","newsExpiresAt",newsExpiryInput(event.newsExpiresAt),"datetime-local")}<div class="cal-news-preview"><p class="cal-news-preview-label">Vista previa de la tarjeta</p><article class="cal-news-preview-card"><details><summary><img alt="" hidden><span data-preview-date></span><h3></h3><span class="cal-news-preview-read">Leer más</span></summary><div class="cal-news-preview-detail"><p></p><span>Abrir enlace ↗</span></div></details></article></div></fieldset><label>Descripción<textarea name="description">${esc(event.languages?.es?.description||'')}</textarea></label><details><summary>Idiomas y fechas avanzadas</summary><div class="cal-form-grid">${['eu','en'].map(lang=>input(`Título ${lang==='eu'?'en euskera':'en inglés'}`,`title_${lang}`,event.languages?.[lang]?.title||'')+`<label>Descripción ${lang.toUpperCase()}<textarea name="description_${lang}">${esc(event.languages?.[lang]?.description||'')}</textarea></label>`).join('')}<label>Repetición<select name="repeating"><option value="false" ${!event.repeat?.enabled?'selected':''}>Sin repetición</option><option value="true" ${event.repeat?.enabled?'selected':''}>Repetir</option></select></label>${input('Cada cuántos días','interval',event.repeat?.everyDays||15,'number')}${input('Repetir desde','repeatStart',event.repeat?.start||event.start,'date')}${input('Repetir hasta','repeatUntil',event.repeat?.until||event.end||event.start,'date')}</div><label>Días adicionales (AAAA-MM-DD separados por comas)<textarea name="dates">${esc((event.dates||[]).join(', '))}</textarea></label><label>Días excluidos (AAAA-MM-DD separados por comas)<textarea name="excludedDates">${esc((event.excludedDates||[]).join(', '))}</textarea></label></details><p class="cal-error" role="alert"></p><footer>${existing?'<button type="button" class="danger" data-cal-delete>Eliminar evento</button><button type="button" data-cal-move>Mover</button>':''}<button type="button" data-cal-close>Cancelar</button><button type="submit" class="primary">Guardar evento</button></footer></form>`;
       const editorForm=dialog.querySelector('form');
       if(!existing&&!template&&events.length){
         const chooser=document.createElement('section');
@@ -173,7 +178,34 @@
       const form=dialog.querySelector('form');let changed=false,saving=false;form.oninput=e=>{if(e.target.matches('[data-cal-destination], [data-cal-source]'))return;changed=true;unsaved=true;};
       const media=form.querySelector('[data-cal-news-media]');
       const syncNewsMedia=()=>{media.hidden=media.disabled=!form.elements.featuredNews.checked;};
-      form.elements.featuredNews.onchange=syncNewsMedia;syncNewsMedia();
+      const preview=media.querySelector('.cal-news-preview-card');
+      const previewImage=preview.querySelector('img');
+      function updatePreviewImage(){
+        clearNewsPreviewUrl();
+        const file=form.elements.newsPhoto.files[0];
+        if(file&&/^image\/(jpeg|png|webp|gif)$/.test(file.type))newsPreviewUrl=URL.createObjectURL(file);
+        const source=newsPreviewUrl||(!form.elements.removeNewsPhoto?.checked&&event.newsImage)||'';
+        previewImage.hidden=!source;
+        if(source)previewImage.src=source;
+        else previewImage.removeAttribute('src');
+      }
+      function updatePreviewText(){
+        const start=form.elements.start.value;
+        const end=form.elements.end.value;
+        preview.querySelector('[data-preview-date]').textContent=end&&end!==start?start+' – '+end:start;
+        preview.querySelector('h3').textContent=form.elements.title.value.trim()||'Título del evento';
+        const description=form.elements.description.value.trim();
+        const detail=[/^(descripci[oó]n del evento\.?)$/i.test(description)?'':description,form.elements.location.value.trim()].filter(Boolean).join(' · ');
+        const paragraph=preview.querySelector('.cal-news-preview-detail p');
+        paragraph.textContent=detail;
+        paragraph.hidden=!detail;
+      }
+      form.elements.featuredNews.onchange=syncNewsMedia;
+      form.elements.newsPhoto.addEventListener('change',updatePreviewImage);
+      form.elements.removeNewsPhoto?.addEventListener('change',updatePreviewImage);
+      form.addEventListener('input',updatePreviewText);
+      form.addEventListener('change',updatePreviewText);
+      syncNewsMedia();updatePreviewImage();updatePreviewText();
       function requestClose(){if(saving)return;if(!changed||confirm('¿Descartar los cambios de esta ficha?'))closeDialog();}
       dialog.oncancel=e=>{e.preventDefault();requestClose();};
       dialog.querySelectorAll('[data-cal-close]').forEach(button=>button.onclick=requestClose);
