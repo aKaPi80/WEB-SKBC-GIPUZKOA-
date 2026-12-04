@@ -519,9 +519,9 @@ function calendarNewsItems(settings, now = new Date()) {
       date: start,
       dateLabel: end === start ? start : start + " – " + end,
       color: /^#[0-9a-f]{6}$/i.test(event.color || "") ? event.color : "#1f6fa9",
-      url: calendar.link(Number(date.slice(0, 4)), state.lang),
+      url: "/" + calendar.link(Number(date.slice(0, 4)), state.lang),
       languages: Object.fromEntries(Object.entries(event.languages || {}).map(([lang, entry]) => [
-        lang, { title: escapeHtml(entry.title || ""), text: [calendar.description(entry.description), event.location].filter(Boolean).map(escapeHtml).join(" · ") }
+        lang, { title: entry.title || "", text: [calendar.description(entry.description), event.location].filter(Boolean).join(" · ") }
       ]))
     }];
   });
@@ -530,29 +530,39 @@ function calendarNewsItems(settings, now = new Date()) {
 function upcomingNewsSection(settings, copy) {
   const news = [...visibleNewsItems(settings), ...calendarNewsItems(settings)]
     .sort((a, b) => String(a.date || "9999-12-31").localeCompare(String(b.date || "9999-12-31")));
+  const labels = {
+    es: ["Leer más", "Abrir enlace"],
+    eu: ["Irakurri gehiago", "Ireki esteka"],
+    en: ["Read more", "Open link"]
+  };
+  const [readMore, openLink] = labels[state.lang] || labels.es;
   const cards = news.map((item) => {
     const text = item.languages?.[state.lang] || item.languages?.es || {};
-    const image = item.image ? `<img src="${item.image}" alt="${text.title || ""}" />` : "";
-    const inner = `
-      ${image}
-      <span style="--news-color:${item.color || "#1f6fa9"}">${item.dateLabel || item.date || ""}</span>
-      <h3>${text.title || ""}</h3>
-      <p>${text.text || ""}</p>
-    `;
-    return item.url
-      ? `<a class="news-card" href="${item.url}" target="_blank" rel="noreferrer">${inner}</a>`
-      : `<article class="news-card">${inner}</article>`;
+    const image = item.image ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy" />` : "";
+    const url = /^(https?:\/\/|assets\/|\/(?!\/)|#)/i.test(item.url || "") ? item.url : "";
+    return `<article class="news-card">
+      <details>
+        <summary>
+          ${image}
+          <span class="news-card__date">${escapeHtml(item.dateLabel || item.date || "")}</span>
+          <h3>${escapeHtml(text.title || "")}</h3>
+          <span class="news-card__read">${readMore}</span>
+        </summary>
+        <div class="news-card__detail">
+          ${text.text ? `<p>${escapeHtml(text.text)}</p>` : ""}
+          ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${openLink} ↗</a>` : ""}
+        </div>
+      </details>
+    </article>`;
   });
-  const animateNews = cards.length > 3;
-  const carouselCards = animateNews ? [...cards, ...cards] : cards;
   return `<section class="section soft" id="noticias">
     <div class="section-heading">
       <p class="eyebrow">${copy.news.eyebrow}</p>
       <h2>${copy.news.title}</h2>
       <p>${copy.news.text}</p>
     </div>
-    <div class="news-carousel ${animateNews ? "is-animated" : ""}">
-      ${cards.length ? `<div class="news-track">${carouselCards.join("")}</div>` : `<p>${copy.news.empty}</p>`}
+    <div class="news-carousel">
+      ${cards.length ? `<div class="news-track">${cards.join("")}</div>` : `<p>${copy.news.empty}</p>`}
     </div>
     ${podcastNews(settings)}
   </section>`;
