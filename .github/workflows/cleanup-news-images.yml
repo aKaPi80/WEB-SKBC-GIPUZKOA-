@@ -1,0 +1,50 @@
+name: Limpiar fotos de noticias caducadas
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/cleanup-news-images.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cleanup-news-images
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar el intervalo de 15 días
+        id: interval
+        shell: bash
+        run: |
+          days=$(( ($(date -u +%s) - $(date -u -d '2026-12-19' +%s)) / 86400 ))
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || (( days >= 0 && days % 15 == 0 )); then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.interval.outputs.run == 'true'
+        with:
+          ref: main
+      - name: Revisar referencias y retirar las fotos
+        if: steps.interval.outputs.run == 'true'
+        id: cleanup
+        shell: bash
+        run: |
+          node scripts/cleanup-expired-news-images.mjs --apply
+          git add -u -- assets/uploads
+          if ! git diff --cached --quiet -- assets/uploads; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Remove unused images from expired news'
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Solicitar publicación a GitHub Pages
+        if: steps.cleanup.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
