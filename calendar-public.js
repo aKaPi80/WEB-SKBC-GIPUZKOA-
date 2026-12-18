@@ -6,6 +6,11 @@
     en:{calendar:'Calendar',official:'official',provisional:'provisional',view:'View calendar',notice:'Provisional dates, subject to change.',confirmed:'Official club calendar.',back:'Back to website',print:'Print / save PDF',year:'Year',go:'View',events:'Events and activities',empty:'No scheduled events.',week:['M','T','W','T','F','S','S']}
   };
   const language=lang=>copy[lang]?lang:'es';
+  const recheck={
+    es:'Las fechas y horas pueden cambiar a última hora. Consulta este calendario online dentro de las dos semanas anteriores y vuelve a comprobarlo antes de acudir.',
+    eu:'Datak eta ordutegiak azken unean alda daitezke. Kontsultatu online egutegi hau ekitaldiaren aurreko bi asteetan eta egiaztatu berriro joan aurretik.',
+    en:'Dates and times may change at short notice. Check this online calendar within two weeks of the event and again before attending.'
+  };
   const yearValue=value=>Number.isInteger(Number(value))&&Number(value)>=2000&&Number(value)<=2100?Number(value):new Date().getFullYear();
   function parse(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return null;const date=new Date(value+'T12:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value?date:null;}
   function status(settings,year){const stored=settings.calendarPublication?.years?.[year];return stored==='official'?'official':stored==='provisional'?'provisional':Number(year)<=new Date().getFullYear()?'official':'provisional';}
@@ -29,10 +34,21 @@
     const indexed=events.map((event,index)=>({event,index:index+1,days:new Set(dates(event,year))}));
     const text=event=>{const local=event.languages?.[lang]||{},fallback=event.languages?.es||{};return {title:local.title||fallback.title||c.calendar};};
     const dateLabel=value=>new Intl.DateTimeFormat(lang==='eu'?'eu-ES':lang,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(parse(value));
+    const clock=value=>typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value)?value:'';
+    function hours(event,day){
+      const occurrence=event.occurrenceTimes?.[day];
+      const start=clock(occurrence?occurrence.startsAt:event.startsAt??event.startTime);
+      const end=clock(occurrence?occurrence.endsAt:event.endsAt??event.endTime);
+      return start&&end?start+'–'+end:start||end;
+    }
     function dateSummary(event,selected){
-      if(!event.repeat?.enabled&&!(event.dates||[]).length&&!(event.excludedDates||[]).length&&parse(event.start))return dateLabel(event.start)+(event.end&&event.end!==event.start?' – '+dateLabel(event.end):'');
-      const groups=[];for(const value of selected){const last=groups.at(-1);if(last&&parse(value)-parse(last[1])===86400000)last[1]=value;else groups.push([value,value]);}
-      return groups.map(([start,end])=>dateLabel(start)+(end!==start?' – '+dateLabel(end):'')).join(', ');
+      const groups=[];
+      for(const day of selected){
+        const time=hours(event,day),last=groups.at(-1);
+        if(last&&time===last.time&&parse(day)-parse(last.end)===86400000)last.end=day;
+        else groups.push({start:day,end:day,time});
+      }
+      return groups.map(({start,end,time})=>dateLabel(start)+(end!==start?' – '+dateLabel(end):'')+(time?' · '+time:'')).join(', ');
     }
     const color=event=>/^#[0-9a-f]{6}$/i.test(event.color||'')?event.color:'#216aa5';
     const years=new Set([new Date().getFullYear(),new Date().getFullYear()+1,year]);
@@ -45,7 +61,7 @@
       }
       return `<section class="pub-month"><h2>${esc(new Intl.DateTimeFormat(lang==='eu'?'eu-ES':lang,{month:'long',timeZone:'UTC'}).format(first))}</h2><div class="pub-week">${c.week.map(day=>`<span>${day}</span>`).join('')}</div><div class="pub-days">${cells}</div></section>`;
     }).join('');
-    return `<header class="pub-header"><a href="./?lang=${lang}#calendario" class="pub-brand"><img src="assets/logo-skbc.png" alt="SKBC Gipuzkoa"><span>SKBC GIPUZKOA</span></a><div class="pub-actions"><a href="./?lang=${lang}#calendario">${c.back}</a><button type="button" data-public-print>${c.print}</button></div></header><main><div class="pub-heading"><div><p class="pub-status ${state}">${c[state]}</p><h1>${c.calendar} ${c[state]} ${year}</h1><p>${state==='provisional'?c.notice:c.confirmed}</p></div><div class="pub-controls"><form method="get" action="calendario.html"><label>${c.year}<select name="year">${[...years].filter(y=>y>=2000&&y<=2100).sort().map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select></label><input type="hidden" name="lang" value="${lang}"><button>${c.go}</button></form><nav aria-label="${lang==='es'?'Idioma':lang==='eu'?'Hizkuntza':'Language'}">${['es','eu','en'].map(l=>`<a href="${link(year,l)}" ${l===lang?'aria-current="page"':''}>${l.toUpperCase()}</a>`).join('')}</nav></div></div><div class="pub-calendar">${months}</div><section class="pub-event-section"><h2>${c.events}</h2><ol class="pub-events">${indexed.map(({event,index,days})=>{const selected=[...days];return `<li style="--event-color:${color(event)}"><span class="pub-number">${index}</span><div><h3>${esc(text(event).title)}</h3><p>${dateSummary(event,selected)}</p>${event.location?`<p>${esc(event.location)}</p>`:''}</div></li>`;}).join('')||`<li>${c.empty}</li>`}</ol></section></main>`;
+    return `<header class="pub-header"><a href="./?lang=${lang}#calendario" class="pub-brand"><img src="assets/logo-skbc.png" alt="SKBC Gipuzkoa"><span>SKBC GIPUZKOA</span></a><div class="pub-actions"><a href="./?lang=${lang}#calendario">${c.back}</a><button type="button" data-public-print>${c.print}</button></div></header><main><div class="pub-heading"><div><p class="pub-status ${state}">${c[state]}</p><h1>${c.calendar} ${c[state]} ${year}</h1><p>${state==='provisional'?c.notice:c.confirmed}</p><p>${recheck[lang]}</p></div><div class="pub-controls"><form method="get" action="calendario.html"><label>${c.year}<select name="year">${[...years].filter(y=>y>=2000&&y<=2100).sort().map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select></label><input type="hidden" name="lang" value="${lang}"><button>${c.go}</button></form><nav aria-label="${lang==='es'?'Idioma':lang==='eu'?'Hizkuntza':'Language'}">${['es','eu','en'].map(l=>`<a href="${link(year,l)}" ${l===lang?'aria-current="page"':''}>${l.toUpperCase()}</a>`).join('')}</nav></div></div><div class="pub-calendar">${months}</div><section class="pub-event-section"><h2>${c.events}</h2><ol class="pub-events">${indexed.map(({event,index,days})=>{const selected=[...days];return `<li style="--event-color:${color(event)}"><span class="pub-number">${index}</span><div><h3>${esc(text(event).title)}</h3><p>${dateSummary(event,selected)}</p>${event.location?`<p>${esc(event.location)}</p>`:''}</div></li>`;}).join('')||`<li>${c.empty}</li>`}</ol></section></main>`;
   }
   window.SKBC_PUBLIC_CALENDAR={status,buttonLabel,link,dates,eventsForYear,description,page};
   if(typeof document!=='undefined'&&document.body?.hasAttribute('data-public-calendar')){
