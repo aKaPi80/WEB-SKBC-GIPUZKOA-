@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrapped 2026 · SKBC Gipuzkoa</title>
+<meta name="description" content="El año de SKBC Gipuzkoa en 90 segundos. Ikusi 2026ko laburpena euskaraz edo gaztelaniaz.">
+<meta property="og:image" content="https://www.skbcgipuzkoa.com/assets/wrapped-2026/portada.jpg">
+<link rel="icon" href="assets/logo-skbc.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4eb;color:#102b3e;font-family:system-ui,sans-serif}
+main{width:min(980px,92%);min-height:100svh;margin:auto;padding:32px 0;display:grid;grid-template-columns:1fr minmax(270px,42%);align-items:center;gap:6%}
+a{color:inherit;text-underline-offset:4px}header{font-weight:800;letter-spacing:.08em;font-size:14px}
+h1{font-size:clamp(54px,7vw,94px);line-height:.96;letter-spacing:-.065em;margin:40px 0 20px}h1 span{display:block;color:#2648c6}
+p{line-height:1.55;max-width:38ch}nav{display:flex;gap:6px;margin:26px 0;flex-wrap:wrap}
+button{color:inherit;background:transparent;border:1px solid #87969a;border-radius:30px;font:inherit;font-weight:650;padding:11px 20px;cursor:pointer}
+button[aria-pressed=true]{background:#102b3e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #3862ed;outline-offset:3px}
+video{display:block;background:#213ec0;width:100%;aspect-ratio:9/16;max-height:88svh;border-radius:20px;box-shadow:0 12px 38px #102b3e26;object-fit:contain}
+footer{font-size:12px;line-height:1.6;margin-top:30px}
+@media(max-width:700px){main{display:flex;flex-direction:column;gap:18px;padding:20px 0 32px}section{width:min(100%,410px)}h1{font-size:44px;margin:14px 0 8px}h1 span{display:inline}p{margin:8px 0;font-size:15px}nav{margin:14px 0 0}video{width:min(100%,410px,44svh)}footer{margin-top:16px}}
+</style>
+<main>
+<section>
+<header><a href="/">SKBC GIPUZKOA</a> &nbsp; / &nbsp; TOLOSA</header>
+<h1>Wrapped <span>2026</span></h1>
+<p id="intro">De mayo a diciembre, 96 sesiones y dos dojos. Revive en 90 segundos lo que compartimos en el tatami.</p>
+<nav aria-label="Idioma del vídeo / Bideoaren hizkuntza"><button lang="es" aria-pressed="true">Castellano</button><button lang="eu" aria-pressed="false">Euskera</button></nav>
+<footer>♫ <a href="https://www.scottbuckley.com.au/library/resolutions/">Resolutions · Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</section>
+<video controls playsinline preload="metadata" aria-label="Wrapped 2026 · Castellano" poster="assets/wrapped-2026/portada.jpg" src="assets/wrapped-2026/es.mp4"></video>
+</main>
+<script>
+const video=document.querySelector('video'),buttons=document.querySelectorAll('button'),intro=document.querySelector('#intro'),spanish=intro.textContent;
+function selectLanguage(lang){
+ if(document.documentElement.lang===lang)return;
+ const time=video.currentTime,playing=!video.paused;
+ document.documentElement.lang=lang;
+ intro.textContent=lang==='eu'?'Maiatzetik abendura, 96 saio eta bi dojo. Bizi berriro 90 segundoan tatamian elkarrekin igarotako uneak.':spanish;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
+ video.setAttribute('aria-label','Wrapped 2026 · '+(lang==='eu'?'Euskera':'Castellano'));
+ video.src='assets/wrapped-2026/'+lang+'.mp4';
+ if(time>0&&!video.ended)video.currentTime=time;
+ if(playing)video.play().catch(()=>{});
+}
+buttons.forEach(b=>b.onclick=()=>selectLanguage(b.lang));
+if(new URLSearchParams(location.search).get('lang')==='eu'||(!location.search&&navigator.language.startsWith('eu')))selectLanguage('eu');
+</script>
+</html>

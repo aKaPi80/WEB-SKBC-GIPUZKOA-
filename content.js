@@ -2,6 +2,27 @@ window.SKBC_CONTENT = {
   "settings": {
     "news": [
       {
+        "enabled": true,
+        "date": "2026-12-18",
+        "expiresAt": "",
+        "url": "/wrapped-2026.html",
+        "image": "assets/wrapped-2026/portada.jpg",
+        "languages": {
+          "es": {
+            "title": "Wrapped 2026 · Nuestro año en el tatami",
+            "text": "¿Recuerdas el día que abrimos Seishin Dojo? Revive en 90 segundos las visitas, los entrenamientos y los exámenes que compartimos desde mayo. Abre el vídeo y elige castellano o euskera."
+          },
+          "eu": {
+            "title": "Wrapped 2026 · Gure urtea tatamian",
+            "text": "Gogoan duzu Seishin Dojo ireki genuen eguna? Bizi berriro 90 segundoan maiatzetik izan ditugun bisitak, entrenamenduak eta azterketak. Ireki bideoa eta aukeratu euskara edo gaztelania."
+          },
+          "en": {
+            "title": "Wrapped 2026 · Our year on the tatami",
+            "text": "From training sessions and exams to the opening of Seishin Dojo, relive our year since May in 90 seconds. Watch in Spanish or Basque."
+          }
+        }
+      },
+      {
         "languages": {
           "es": {
             "title": "SKBC Gipuzkoa crece: abrimos Seishin Dojo",
