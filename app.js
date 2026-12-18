@@ -2043,7 +2043,13 @@ function render() {
       ${solidarityTribute(settings)}
       <div class="hero-logo"><img src="${systemLogo("heroLogo", "assets/logo-skbc.png")}" alt="Logo ${system.siteName || "SKBC GIPUZKOA"}" />${mourningRibbon(settings, "hero")}${pinkRibbon(settings, "hero")}${dojoSeal('desktop')}</div>
       <div class="hero-content">
-        <p class="eyebrow">${copy.hero.eyebrow}</p>
+        <div class="hero-intro">
+          <p class="eyebrow">${copy.hero.eyebrow}</p>
+          ${visibleNewsItems(settings).some(item => item.url === "/wrapped-2026.html") ? `<a class="hero-wrapped" href="/wrapped-2026.html?lang=${state.lang === 'eu' ? 'eu' : 'es'}">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M8 5.7 14.5 10 8 14.3Z" fill="#141619"/></svg>
+            ${state.lang === 'eu' ? 'Ikusi Wrapped 2026' : state.lang === 'en' ? 'Watch Wrapped 2026' : 'Ver Wrapped 2026'} <span>1:30</span>
+          </a>` : ""}
+        </div>
         <h1>${copy.hero.title}</h1>
         <p>${copy.hero.text}</p>
         ${copy.schedule.summary ? `<a class="dojo-summary" href="#horarios">${escapeHtml(copy.schedule.summary)}</a>` : ""}
