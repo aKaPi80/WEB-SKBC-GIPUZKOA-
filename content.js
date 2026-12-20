@@ -1845,6 +1845,12 @@ window.SKBC_CONTENT = {
             ""
           ],
           [
+            "Bharat Martin",
+            "Colaborador · Delegación de Cursos y Proyectos",
+            "Bharat Martin colabora con la Delegación de Cursos y Proyectos en la organización de cursos y eventos del club.",
+            "assets/optimized/bharat-martin.webp"
+          ],
+          [
             "Uxue Garikano",
             "Delegación de Financiación y Mejoras",
             "Se encarga del seguimiento de las ayudas y de buscar mejoras y alternativas de espacio para el club.",
@@ -2472,6 +2478,12 @@ window.SKBC_CONTENT = {
             ""
           ],
           [
+            "Bharat Martin",
+            "Laguntzailea · Ikastaroen eta Proiektuen Ordezkaritza",
+            "Bharat Martinek Ikastaroen eta Proiektuen Ordezkaritzarekin elkarlanean jarduten du klubeko ikastaroak eta ekitaldiak antolatzeko.",
+            "assets/optimized/bharat-martin.webp"
+          ],
+          [
             "Uxue Garikano",
             "Finantzaketaren eta Hobekuntzen Ordezkaritza",
             "Dirulaguntzen jarraipena egiten du eta kluberako hobekuntzak eta ordezko espazioak bilatzen ditu.",
@@ -3097,6 +3109,12 @@ window.SKBC_CONTENT = {
             "Courses and Projects Delegation",
             "Coordinates club courses and projects, including logistics and volunteer participation.",
             ""
+          ],
+          [
+            "Bharat Martin",
+            "Collaborator · Courses and Projects Delegation",
+            "Bharat Martin helps the Courses and Projects Delegation organise club courses and events.",
+            "assets/optimized/bharat-martin.webp"
           ],
           [
             "Uxue Garikano",
