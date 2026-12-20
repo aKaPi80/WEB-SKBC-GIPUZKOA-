@@ -1846,7 +1846,7 @@ window.SKBC_CONTENT = {
           ],
           [
             "Bharat Martin",
-            "Colaborador · Delegación de Cursos y Proyectos",
+            "Delegación de Cursos y Proyectos",
             "Bharat Martin colabora con la Delegación de Cursos y Proyectos en la organización de cursos y eventos del club.",
             "assets/optimized/bharat-martin.webp"
           ],
@@ -2479,7 +2479,7 @@ window.SKBC_CONTENT = {
           ],
           [
             "Bharat Martin",
-            "Laguntzailea · Ikastaroen eta Proiektuen Ordezkaritza",
+            "Ikastaroen eta Proiektuen Ordezkaritza",
             "Bharat Martinek Ikastaroen eta Proiektuen Ordezkaritzarekin elkarlanean jarduten du klubeko ikastaroak eta ekitaldiak antolatzeko.",
             "assets/optimized/bharat-martin.webp"
           ],
@@ -3112,7 +3112,7 @@ window.SKBC_CONTENT = {
           ],
           [
             "Bharat Martin",
-            "Collaborator · Courses and Projects Delegation",
+            "Courses and Projects Delegation",
             "Bharat Martin helps the Courses and Projects Delegation organise club courses and events.",
             "assets/optimized/bharat-martin.webp"
           ],
