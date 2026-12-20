@@ -1793,7 +1793,7 @@ function specialVisualSettings(settings) {
 function specialVisualCopy(mode) {
   const labels = {
     es: {
-      christmas: "Felices fiestas",
+      christmas: "¡Feliz Navidad!",
       autumn: "Oto\u00f1o en el dojo",
       carnival: "Carnavales en Tolosa",
       womensDay: "8M · respeto, igualdad y confianza",
@@ -1801,7 +1801,7 @@ function specialVisualCopy(mode) {
       breastCancer: "Solidaridad con las personas afectadas por el cáncer de mama"
     },
     eu: {
-      christmas: "Jai zoriontsuak",
+      christmas: "Eguberri on!",
       autumn: "Udazkena dojon",
       carnival: "Inauteriak Tolosan",
       womensDay: "M8 · errespetua, berdintasuna eta konfiantza",
@@ -1809,7 +1809,7 @@ function specialVisualCopy(mode) {
       breastCancer: "Elkartasuna bularreko minbiziak eragindako pertsonekin"
     },
     en: {
-      christmas: "Happy holidays",
+      christmas: "Merry Christmas!",
       autumn: "Autumn at the dojo",
       carnival: "Carnival in Tolosa",
       womensDay: "8M · respect, equality and confidence",
@@ -1904,9 +1904,11 @@ function specialVisualLayer(settings) {
   const layer = particles ? `<div class="seasonal-layer seasonal-layer--${visual.mode}" aria-hidden="true">${particles}</div>` : "";
   const badgeMode = visual.womensDay ? "womensDay" : visual.mode;
   if (["none", "mourning", "breastCancer"].includes(badgeMode)) return layer;
+  const standardChristmasGreeting = badgeMode === "christmas" && /^[¡!]*feliz navidad[!]*$/i.test(visual.message);
+  const seasonalMessage = standardChristmasGreeting ? "" : visual.message;
   const message = escapeHtml(visual.womensDay
     ? visual.womensDayMessage || specialVisualCopy("womensDay")
-    : visual.message || specialVisualCopy(visual.mode));
+    : seasonalMessage || specialVisualCopy(badgeMode));
   const badge = message ? `<div class="special-badge special-badge--${badgeMode}"><span aria-hidden="true"></span><strong>${message}</strong></div>` : "";
   return `${layer}${badge}`;
 }
