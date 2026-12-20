@@ -1805,8 +1805,8 @@ window.SKBC_CONTENT = {
         ]
       },
       "board": {
-        "eyebrow": "Directiva",
-        "title": "Directiva SKBC GIPUZKOA",
+        "eyebrow": "Equipo del club",
+        "title": "Directiva y delegaciones",
         "members": [
           [
             "Oskar Mateos",
@@ -1815,9 +1815,9 @@ window.SKBC_CONTENT = {
             ""
           ],
           [
-            "Iñaki Ventureira",
+            "Iñaki Iturrioz",
             "Vicepresidente",
-            "Iñaki Ventureira aporta una mirada madura, técnica y sensata al entrenamiento. Lleva muchos años practicando Shorinji Kempo y es uno de los grados más altos del club.\n\nEs meticuloso y metódico, y trabaja con especial atención en comprender la técnica correctamente, buscando una práctica fiel al Shorinji Kempo original.",
+            "Coordina el seguimiento de los acuerdos y el trabajo entre delegaciones. Cubre a Presidencia cuando corresponde.\n\nIñaki Iturrioz es uno de los practicantes con mayor trayectoria dentro del Shorinji Kempo. Durante muchos años ha practicado, impartido clases y mantenido su vida vinculada a este arte marcial.\n\nTras un largo periodo sin entrenar, después de decidir dejar el anterior club, volvió a la práctica en SKBC GIPUZKOA, donde aporta ayuda, experiencia y un gran nivel técnico. Gracias a su perseverancia e implicación, está manteniéndose muy al día en el trabajo técnico, desde los fundamentos de los grados más bajos hasta los contenidos propios de grados superiores.",
             ""
           ],
           [
@@ -1827,33 +1827,27 @@ window.SKBC_CONTENT = {
             ""
           ],
           [
-            "Pablo Sánchez",
-            "Secretario",
-            "Pablo Sánchez forma parte de la directiva de SKBC GIPUZKOA como secretario, colaborando en la organización, la coordinación interna y el funcionamiento diario del club.\n\nSu aportación ayuda a mantener una estructura ordenada y cercana, facilitando que la actividad del club pueda desarrollarse con continuidad.",
-            ""
-          ],
-          [
-            "Iñaki Iturrioz",
-            "Vocal",
-            "Iñaki Iturrioz es uno de los practicantes con mayor trayectoria dentro del Shorinji Kempo. Durante muchos años ha practicado, impartido clases y mantenido su vida vinculada a este arte marcial.\n\nTras un largo periodo sin entrenar, después de decidir dejar el anterior club, volvió a la práctica en SKBC GIPUZKOA, donde aporta ayuda, experiencia y un gran nivel técnico. Gracias a su perseverancia e implicación, está manteniéndose muy al día en el trabajo técnico, desde los fundamentos de los grados más bajos hasta los contenidos propios de grados superiores.",
-            ""
-          ],
-          [
-            "Uxue Garikano",
-            "Vocal",
-            "Uxue Garikano es otra pieza clave de SKBC GIPUZKOA. Conoció el Shorinji Kempo en los inicios del club y participa activamente en la gestión como vocal de la directiva.\n\nEs asidua tanto a la práctica diaria como a eventos y cursos internacionales. Cuando se necesita ayuda, siempre está, colaborando en todo y buscando soluciones a los pequeños inconvenientes que puedan surgir. Una kenshi verdadera y muy valiosa para SKBC GIPUZKOA.",
+            "Álvaro Calvo",
+            "Secretario · Delegación de Pedidos y Atención a las Familias",
+            "Es el secretario y responsable técnico del club. También coordina los pedidos, las entregas y la atención a las familias relacionada con el material.",
             ""
           ],
           [
             "Asier Azurmendi",
-            "Vocal",
-            "Asier Azurmendi conoce el Shorinji Kempo desde hace muchos años y forma parte del grupo de practicantes veteranos del club. A lo largo de su trayectoria ha tenido que superar varias lesiones que le han impedido avanzar al ritmo que le habría gustado, pero nunca ha perdido su vínculo con la práctica ni su comprensión del arte marcial.\n\nSu experiencia, su criterio y su forma clara de distinguir lo correcto de lo incorrecto aportan al club una mirada madura, honesta y muy valiosa.",
+            "Delegación de Busen y Entrenamientos Especiales",
+            "Coordina las fechas y los avisos de Busen y de los entrenamientos especiales, en colaboración con el instructor.\n\nAsier Azurmendi conoce el Shorinji Kempo desde hace muchos años y forma parte del grupo de practicantes veteranos del club. A lo largo de su trayectoria ha tenido que superar varias lesiones que le han impedido avanzar al ritmo que le habría gustado, pero nunca ha perdido su vínculo con la práctica ni su comprensión del arte marcial.\n\nSu experiencia, su criterio y su forma clara de distinguir lo correcto de lo incorrecto aportan al club una mirada madura, honesta y muy valiosa.",
             ""
           ],
           [
-            "Álvaro Calvo",
-            "Vocal",
-            "Álvaro Calvo es el responsable técnico de SKBC GIPUZKOA y lleva vinculado al Shorinji Kempo desde los 5 años. Ha dedicado gran parte de su vida a la práctica y a la enseñanza, buscando siempre una línea de trabajo fiel al Shorinji Kempo original.\n\nSu formación se ha enriquecido a través de numerosos cursos internacionales y del contacto directo con maestros de diferentes países, con quienes mantiene una relación cercana de aprendizaje, respeto y amistad. Además de su labor técnica, también forma parte de la directiva del club como vocal.",
+            "Pablo Sánchez",
+            "Delegación de Cursos y Proyectos",
+            "Coordina la organización de los cursos y proyectos del club, incluida la logística y la participación de los colaboradores.",
+            ""
+          ],
+          [
+            "Uxue Garikano",
+            "Delegación de Financiación y Mejoras",
+            "Se encarga del seguimiento de las ayudas y de buscar mejoras y alternativas de espacio para el club.",
             ""
           ]
         ]
@@ -2438,55 +2432,49 @@ window.SKBC_CONTENT = {
         ]
       },
       "board": {
-        "eyebrow": "Zuzendaritza",
-        "title": "SKBC GIPUZKOAko zuzendaritza",
+        "eyebrow": "Klubeko taldea",
+        "title": "Zuzendaritza eta ordezkaritzak",
         "members": [
           [
             "Oskar Mateos",
-            "Presidente",
-            "",
-            ""
-          ],
-          [
-            "Iñaki Ventureira",
-            "Vicepresidente",
-            "",
-            ""
-          ],
-          [
-            "Andoni Domínguez",
-            "Tesorero",
-            "",
-            ""
-          ],
-          [
-            "Pablo Sánchez",
-            "Secretario",
+            "Presidentea",
             "",
             ""
           ],
           [
             "Iñaki Iturrioz",
-            "Vocal",
-            "",
+            "Presidenteordea",
+            "Erabakien jarraipena eta ordezkaritzen arteko lana koordinatzen ditu. Behar denean, presidentearen eginkizunak betetzen ditu.\n\n",
             ""
           ],
           [
-            "Uxue Garikano",
-            "Vocal",
-            "",
-            ""
-          ],
-          [
-            "Asier Azurmendi",
-            "Vocal",
+            "Andoni Domínguez",
+            "Diruzaina",
             "",
             ""
           ],
           [
             "Álvaro Calvo",
-            "Vocal",
-            "",
+            "Idazkaria · Eskaeren eta Familientzako Arretaren Ordezkaritza",
+            "Klubeko idazkaria eta arduradun teknikoa da. Eskaerak, entregak eta materialari buruzko familientzako arreta ere koordinatzen ditu.",
+            ""
+          ],
+          [
+            "Asier Azurmendi",
+            "Busen eta Entrenamendu Berezien Ordezkaritza",
+            "Busen saioen eta entrenamendu berezien datak eta abisuak koordinatzen ditu, irakaslearekin elkarlanean.\n\n",
+            ""
+          ],
+          [
+            "Pablo Sánchez",
+            "Ikastaroen eta Proiektuen Ordezkaritza",
+            "Klubeko ikastaroen eta proiektuen antolaketa koordinatzen du, baita logistika eta laguntzaileen parte-hartzea ere.",
+            ""
+          ],
+          [
+            "Uxue Garikano",
+            "Finantzaketaren eta Hobekuntzen Ordezkaritza",
+            "Dirulaguntzen jarraipena egiten du eta kluberako hobekuntzak eta ordezko espazioak bilatzen ditu.",
             ""
           ]
         ]
@@ -3071,55 +3059,49 @@ window.SKBC_CONTENT = {
         ]
       },
       "board": {
-        "eyebrow": "Board",
-        "title": "SKBC GIPUZKOA board",
+        "eyebrow": "Club team",
+        "title": "Board and delegations",
         "members": [
           [
             "Oskar Mateos",
-            "Presidente",
-            "",
-            ""
-          ],
-          [
-            "Iñaki Ventureira",
-            "Vicepresidente",
-            "",
-            ""
-          ],
-          [
-            "Andoni Domínguez",
-            "Tesorero",
-            "",
-            ""
-          ],
-          [
-            "Pablo Sánchez",
-            "Secretario",
+            "President",
             "",
             ""
           ],
           [
             "Iñaki Iturrioz",
-            "Vocal",
-            "",
+            "Vice President",
+            "Coordinates follow-up on decisions and work across delegations. Covers for the President when needed.\n\n",
             ""
           ],
           [
-            "Uxue Garikano",
-            "Vocal",
-            "",
-            ""
-          ],
-          [
-            "Asier Azurmendi",
-            "Vocal",
+            "Andoni Domínguez",
+            "Treasurer",
             "",
             ""
           ],
           [
             "Álvaro Calvo",
-            "Vocal",
-            "",
+            "Secretary · Orders and Family Support Delegation",
+            "Serves as club Secretary and Technical Lead. Also coordinates orders, deliveries and family enquiries about equipment.",
+            ""
+          ],
+          [
+            "Asier Azurmendi",
+            "Busen and Special Training Delegation",
+            "Coordinates dates and notices for Busen and special training sessions with the instructor.\n\n",
+            ""
+          ],
+          [
+            "Pablo Sánchez",
+            "Courses and Projects Delegation",
+            "Coordinates club courses and projects, including logistics and volunteer participation.",
+            ""
+          ],
+          [
+            "Uxue Garikano",
+            "Funding and Improvements Delegation",
+            "Tracks funding opportunities and looks for improvements and alternative training spaces.",
             ""
           ]
         ]
