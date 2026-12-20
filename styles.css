@@ -268,7 +268,7 @@ button, input, select, textarea { font: inherit; }
   font-size: 13px;
   line-height: 1.2;
 }
-.special-badge--christmas { background: rgba(22, 77, 50, 0.94); }
+.special-badge--christmas { background: #b91c2c; }
 .special-badge--christmas span {
   background:
     radial-gradient(circle at 50% 25%, #fff 0 18%, transparent 19%),
