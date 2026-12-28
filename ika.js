@@ -21,7 +21,7 @@
       q3: "Zer jardueratan parte har dezakegu?",
       a3: "Entrenamenduak, mintegiak, lehiaketak eta urteroko nazioarteko topaketa daude. Beste erakunde batzuekin elkarlanean jarrai dezakezue, ekitaldi bakoitzaren baldintzak betez.",
       q4: "Zer ziurtagiri eskaintzen ditu IKAk?",
-      a4: "IKAk azterketa ziurtatuak, diplomak eta garaikurrak eskaintzen ditu. Aurretik lortutako graduak badituzue, galdetu zuen kasuari buruz. Aitorpena ez da automatikoa.",
+      a4: "IKAk azterketa ziurtatuak, diplomak eta garaikurrak eskaintzen ditu. Dagoeneko gradu bat baduzu, IKAk automatikoki aitortzen dizu gradua, hura egiaztatzen duen ziurtagiri bat edo bestelako frogaren bat aurkeztean.",
       q5: "Nola eska dezakegu IKAko kide izatea?",
       a5: "Idatzi SKBC GIPUZKOAri WhatsApp bidez. Lehen elkarrizketaren ondoren aurrera egin nahi baduzue, eskaera aurkezten lagunduko dizuegu."
     },
@@ -46,7 +46,7 @@
       q3: "What activities can we join?",
       a3: "Activities include training sessions, seminars, competitions and an annual international gathering. You can continue working with other organisations while respecting the conditions of each event.",
       q4: "What certifications does IKA offer?",
-      a4: "IKA offers certified examinations, diplomas and trophies. Please contact us about any grades you already hold. Recognition is not automatic.",
+      a4: "IKA offers certified examinations, diplomas and trophies. If you already hold a grade, IKA automatically recognises it when you provide a certificate or other evidence of that grade.",
       q5: "How do we apply to join?",
       a5: "Contact SKBC GIPUZKOA on WhatsApp. If you decide to proceed after our first conversation, we’ll guide you through the application."
     }
