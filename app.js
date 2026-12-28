@@ -28,6 +28,10 @@ function t() {
   return state.content.languages[state.lang] || state.content.languages.es;
 }
 
+function ikaPageUrl() {
+  return state.lang === "es" ? "ika.html" : `ika.html?lang=${state.lang}`;
+}
+
 function whatsappLink(message) {
   return `https://wa.me/${state.content.settings.whatsapp}?text=${encodeURIComponent(message)}`;
 }
@@ -1723,6 +1727,7 @@ function renderNav(copy) {
     { label: labels.kids, href: "#ninos" },
     { label: labels.adults, href: "#adultos" },
     { label: labels.club, href: "#club" },
+    { label: copy.ika.badge, href: ikaPageUrl() },
     { label: labels.team, href: "#equipo" },
     { label: labels.learn, href: "#aprendizaje" },
     { label: labels.schedule, href: "#horarios" },
@@ -2060,7 +2065,7 @@ function render() {
           <a class="button secondary" href="#horarios">${copy.hero.secondary}</a>
         </div>
         ${dojoSeal('mobile')}
-        <a class="hero-ika" href="${escapeHtml(settings.ikaUrl)}" target="_blank" rel="noopener noreferrer">
+        <a class="hero-ika" href="${ikaPageUrl()}">
           <img src="${optimizedImage('assets/ika-logo-white.png')}" width="52" height="66" alt="International Kempo Association (IKA)" />
           <span><strong>SKBC GIPUZKOA</strong><span>${state.lang === 'eu' ? 'IKAren ordezkari ofiziala Espainian' : state.lang === 'en' ? 'Official IKA representative in Spain' : 'Representante oficial IKA España'}</span></span>
           <span class="hero-ika__arrow" aria-hidden="true">↗</span>
@@ -2130,6 +2135,7 @@ function render() {
           <h2>${copy.ika.title}</h2>
           <p>${copy.ika.text}</p>
           <p>${copy.ika.note || ""}</p>
+          <a class="button" href="${ikaPageUrl()}">${copy.ika.badge}</a>
           <a class="button" href="${settings.ikaUrl}" target="_blank" rel="noreferrer">${copy.ika.button}</a>
         </div>
         <div class="ika-badge">
