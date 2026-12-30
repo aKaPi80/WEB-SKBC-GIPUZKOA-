@@ -2017,6 +2017,21 @@ function updateDojoStatuses(now = new Date()) {
     : `<time datetime="2026-11-30">${escapeHtml(schedule.seishin.opening)}</time>`;
 }
 
+const kidsPhotoInterval = 10 * 60 * 1000;
+
+function kidsPhotoStyle(images) {
+  const showFamilies = images.kidsFamily && Math.floor(Date.now() / kidsPhotoInterval) % 2 === 1;
+  return backgroundImageStyle(showFamilies ? images.kidsFamily : images.kids, showFamilies ? "kidsFamily" : "kids");
+}
+
+function scheduleKidsPhoto() {
+  setTimeout(() => {
+    const photo = document.querySelector("#ninos .split-media");
+    if (photo) photo.style.cssText = kidsPhotoStyle(state.content.settings.images);
+    scheduleKidsPhoto();
+  }, kidsPhotoInterval - Date.now() % kidsPhotoInterval);
+}
+
 function render() {
   const copy = t();
   const { settings } = state.content;
@@ -2091,7 +2106,7 @@ function render() {
 
     <section class="section" id="ninos">
       <div class="split">
-        <div class="split-media" style="${backgroundImageStyle(settings.images.kids, "kids")}"></div>
+        <div class="split-media" style="${kidsPhotoStyle(settings.images)}"></div>
         <div class="split-copy">
           <p class="eyebrow">${copy.kids.eyebrow}</p>
           <h2>${copy.kids.title}</h2>
@@ -3143,6 +3158,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 render();
+if (!window.SKBC_ADMIN_PREVIEW) scheduleKidsPhoto();
 setInterval(updateDojoStatuses, 60000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateDojoStatuses();

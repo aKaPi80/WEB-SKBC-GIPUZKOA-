@@ -1460,6 +1460,7 @@ window.SKBC_CONTENT = {
     "images": {
       "hero": "assets/optimized/1780955986965-chatgpt-image-8-jun-2026-23-59-12.webp",
       "kids": "assets/optimized/1780604072168-grupo-ninos.webp",
+      "kidsFamily": "assets/optimized/grupo-familias.webp",
       "adults": "assets/optimized/1780604082854-adultos.webp",
       "learn": "assets/optimized/1781132391840-img-0427.webp",
       "gallery": [

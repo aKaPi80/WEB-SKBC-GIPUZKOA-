@@ -769,6 +769,11 @@ h3 { margin-bottom: 10px; font-size: 22px; line-height: 1.18; }
   align-items: center;
 }
 .split-reverse .split-media { order: 2; }
+#ninos .split-media {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1.56;
+}
 .custom-copy p:not(.eyebrow) { color: var(--muted); font-size: 19px; }
 .dark .custom-copy p:not(.eyebrow) { color: rgba(255,255,255,.76); }
 .custom-copy .button { margin-top: 14px; }
