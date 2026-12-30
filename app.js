@@ -2032,6 +2032,47 @@ function scheduleKidsPhoto() {
   }, kidsPhotoInterval - Date.now() % kidsPhotoInterval);
 }
 
+function dojoTeam(copy, images) {
+  const labels = {
+    es: ["Responsables de dojo", "Ver horarios", "Experiencia y trayectoria", "cinturones negros", "El cinturón negro representa el compromiso de seguir aprendiendo. Cada grado es una etapa de un camino que nunca termina."],
+    eu: ["Dojoetako arduradunak", "Ikusi ordutegiak", "Esperientzia eta ibilbidea", "gerriko beltz", "Gerriko beltzak ikasten jarraitzeko konpromisoa adierazten du. Gradu bakoitza amaierarik gabeko bidearen etapa bat da."],
+    en: ["Dojo instructors", "View timetable", "Experience and dedication", "black belts", "A black belt represents a commitment to keep learning. Each grade is a step on a lifelong journey."]
+  }[state.lang];
+  const team = state.content.languages.es.technicalTeam;
+  const roster = [...team.leads, ...team.members];
+  const bharat = roster.find(([name]) => personImageKey({ name }) === "bharat");
+  const grades = roster.map(([, grade]) => parseInt(grade, 10));
+  const directorDan = team.directorDan ?? 4;
+  grades.push(directorDan);
+  const ranks = [["初段","Shodan"], ["二段","Nidan"], ["三段","Sandan"], ["四段","Yondan"]];
+  const dojos = [
+    ["gainberri", "Gainberri", copy.instructor.title, directorDan, images.alvaro, copy.schedule.place],
+    ["seishin", "Seishin", bharat?.[0], parseInt(bharat?.[1], 10), images.bharat, "Plaza Lizardi, 2 · Tolosa"]
+  ];
+  return `<div class="dojo-team">
+    <div class="section-heading"><p class="eyebrow">SKBC Gipuzkoa</p><h2>${labels[0]}</h2></div>
+    <div class="dojo-heads">${dojos.filter(d => d[2]).map(([key, dojo, name, grade, photo, location]) => `
+      <article>
+        <img src="${escapeHtml(photo)}" alt="" loading="lazy">
+        <div><p class="dojo-name">${dojo} Dojo</p>
+        <h3>${escapeHtml(name)}</h3>
+        <strong>${grade}${state.lang === "es" ? ".º" : state.lang === "eu" ? "." : ""} DAN</strong>
+        <p>${escapeHtml(location)}</p>
+        <a href="#horarios-${key}">${labels[1]} <span aria-hidden="true">→</span></a></div>
+      </article>`).join("")}</div>
+    <div class="dan-panel">
+      <p class="dojo-name">${labels[2]}</p>
+      <h3>${grades.length} ${labels[3]}</h3>
+      <ul>${ranks.map(([kanji, rank], index) => `<li>
+        <b>${grades.filter(g => g === index + 1).length}</b>
+        <span lang="ja">${kanji}</span>
+        <strong>${index + 1}${state.lang === "es" ? ".º" : state.lang === "eu" ? "." : ""} DAN</strong>
+        <small>${rank}</small></li>`).join("")}</ul>
+      <p class="dan-note">${labels[4]}</p>
+    </div>
+  </div>`;
+}
+
 function render() {
   const copy = t();
   const { settings } = state.content;
@@ -2173,15 +2214,7 @@ function render() {
     </section>
 
     <section class="section soft" id="equipo">
-      <div class="section-heading"><p class="eyebrow">${copy.technicalTeam.eyebrow}</p><h2>${copy.technicalTeam.title}</h2><p>${copy.technicalTeam.text}</p></div>
-      <div class="team-feature">
-        <div class="team-feature__image" style="${backgroundImageStyle(peopleImages.technicalTeam || settings.images.adults, "technicalTeam")}"></div>
-        <div>
-          <h3>${copy.technicalTeam.groupTitle || copy.technicalTeam.title}</h3>
-          <p>${copy.technicalTeam.groupText || copy.technicalTeam.text}</p>
-        </div>
-      </div>
-      ${personCarousel([...(copy.technicalTeam.leads || []), ...(copy.technicalTeam.members || [])], "technical")}
+      ${dojoTeam(copy, peopleImages)}
     </section>
 
     <section class="section">
@@ -2200,7 +2233,7 @@ function render() {
     <section class="section dark" id="horarios">
       <div class="section-heading"><p class="eyebrow">${copy.schedule.eyebrow}</p><h2>${copy.schedule.title}</h2><p>${copy.schedule.text}</p></div>
       <div class="grid-2 dojo-locations">
-        <article class="card dojo-location">
+        <article id="horarios-gainberri" class="card dojo-location">
           <h3>Gainberri Dojo</h3>
           <p>${escapeHtml(copy.schedule.place)}</p>
           <p class="dojo-opening dojo-status--active">${escapeHtml(copy.schedule.active)}</p>
@@ -2215,7 +2248,7 @@ function render() {
           ${copy.schedule.gainberri ? `<a class="button" href="${whatsappLink(copy.schedule.gainberri.cta)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.schedule.gainberri.cta)}</a>` : ""}
         </article>
         ${copy.schedule.seishin ? `
-        <article class="card dojo-location dojo-location--seishin">
+        <article id="horarios-seishin" class="card dojo-location dojo-location--seishin">
           <h3>Seishin Dojo</h3>
           <p>Plaza Lizardi, 2 · Tolosa</p>
           <p class="dojo-opening" data-seishin-status></p>

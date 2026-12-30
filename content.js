@@ -1741,6 +1741,7 @@ window.SKBC_CONTENT = {
         "extra": "Actualmente compagina su trabajo con la enseñanza de Shorinji Kempo a niños y adultos en SKBC GIPUZKOA, continuando su formación a través de cursos y seminarios internacionales."
       },
       "technicalTeam": {
+        "directorDan": 4,
         "eyebrow": "Equipo técnico",
         "title": "Experiencia, cercanía y trayectoria",
         "text": "El equipo técnico del club cuenta con una sólida trayectoria dentro del Shorinji Kempo. Su labor permite que el club evolucione día a día, ofreciendo apoyo, formación y desarrollo a todos los practicantes.",
