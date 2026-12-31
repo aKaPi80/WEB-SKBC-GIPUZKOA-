@@ -1031,7 +1031,7 @@ window.SKBC_CONTENT = {
       },
       {
         "start": "2027-01-16",
-        "end": "2027-01-23",
+        "end": "2027-02-13",
         "enabled": true,
         "color": "#6951a5",
         "kind": "event",
