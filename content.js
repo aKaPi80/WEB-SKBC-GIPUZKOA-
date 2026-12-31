@@ -1031,7 +1031,7 @@ window.SKBC_CONTENT = {
       },
       {
         "start": "2027-01-16",
-        "end": "2027-01-16",
+        "end": "2027-01-23",
         "enabled": true,
         "color": "#6951a5",
         "kind": "event",
@@ -1097,7 +1097,8 @@ window.SKBC_CONTENT = {
           "2027-11-12",
           "2027-12-12",
           "2027-12-27"
-        ]
+        ],
+        "featuredNews": false
       },
       {
         "start": "2026-12-22",
